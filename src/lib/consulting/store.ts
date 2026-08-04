@@ -67,7 +67,9 @@ function seed(): Lead[] {
 export const leadStore = {
   subscribe(cb: () => void) {
     listeners.add(cb);
-    return () => listeners.delete(cb);
+    return () => {
+      listeners.delete(cb);
+    };
   },
   list(): Lead[] {
     return read().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
