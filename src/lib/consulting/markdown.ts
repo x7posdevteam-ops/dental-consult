@@ -32,7 +32,8 @@ export function markdownToHtml(md: string): string {
           .map((c) => c.trim()),
       );
     const [head, ...body] = rows;
-    out.push("<table><thead><tr>");
+    if (!head) return;
+
     head.forEach((c) => out.push(`<th>${inline(c)}</th>`));
     out.push("</tr></thead><tbody>");
     body.forEach((r) => {
