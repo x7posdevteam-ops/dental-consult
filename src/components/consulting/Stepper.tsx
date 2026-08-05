@@ -10,13 +10,13 @@ export function Stepper({
   const pct = ((current + 1) / steps.length) * 100;
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-3">
-      <div className="flex items-center justify-between gap-2 overflow-x-auto text-sm">
+    <div className="w-full space-y-3">
+      <div className="flex w-full items-center justify-between gap-2 text-sm">
         {steps.map((step, i) => {
           const active = i === current;
           const done = i < current;
           return (
-            <div key={step.id} className="flex shrink-0 items-center gap-2">
+            <div key={step.id} className="flex min-w-0 items-center gap-2">
               <span
                 className={cn(
                   "grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold transition-colors duration-300",
@@ -29,7 +29,7 @@ export function Stepper({
               </span>
               <span
                 className={cn(
-                  "hidden whitespace-nowrap sm:inline",
+                  "hidden truncate md:inline",
                   active ? "font-semibold text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -41,7 +41,7 @@ export function Stepper({
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
         <div
-          className="h-full bg-primary transition-all duration-300"
+          className="h-full rounded-full bg-primary transition-all duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>
