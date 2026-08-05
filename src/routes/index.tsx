@@ -104,7 +104,7 @@ function SurveyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="surface-grid min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="text-center">
@@ -122,7 +122,11 @@ function SurveyPage() {
         </div>
 
         <div className="surface-elegant mt-6 p-6 sm:p-8">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Paso {current + 1} de {steps.length} · {steps[current]!.label}
+          </p>
           {stepId === 1 && (
+
             <section className="space-y-5">
               <StepTitle title="Información de contacto" desc="¿Con quién coordinamos el diagnóstico?" />
               <Field label="Nombre del contacto">
