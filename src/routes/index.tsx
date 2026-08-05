@@ -106,7 +106,7 @@ function SurveyPage() {
   return (
     <div className="surface-grid min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="text-center">
           <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Diagnóstico tecnológico de su clínica
@@ -117,11 +117,11 @@ function SurveyPage() {
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mx-auto mt-8 w-full max-w-5xl">
           <Stepper steps={steps} current={current} />
         </div>
 
-        <div className="surface-elegant mt-6 p-6 sm:p-8">
+        <div className="surface-elegant mx-auto mt-6 max-w-3xl p-6 sm:p-8">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Paso {current + 1} de {steps.length} · {steps[current]!.label}
           </p>
