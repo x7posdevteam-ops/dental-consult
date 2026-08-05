@@ -74,7 +74,8 @@ function SurveyPage() {
 
   if (sent) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="surface-grid min-h-screen bg-background">
+
         <SiteHeader />
         <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
           <div className="surface-elegant p-8 text-center">
