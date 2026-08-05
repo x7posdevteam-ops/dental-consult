@@ -74,7 +74,8 @@ function SurveyPage() {
 
   if (sent) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="surface-grid min-h-screen bg-background">
+
         <SiteHeader />
         <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
           <div className="surface-elegant p-8 text-center">
@@ -103,9 +104,9 @@ function SurveyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="surface-grid min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="text-center">
           <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Diagnóstico tecnológico de su clínica
@@ -116,12 +117,16 @@ function SurveyPage() {
           </p>
         </div>
 
-        <div className="mt-8">
+        <div className="mx-auto mt-8 w-full max-w-5xl">
           <Stepper steps={steps} current={current} />
         </div>
 
-        <div className="surface-elegant mt-6 p-6 sm:p-8">
+        <div className="surface-elegant mx-auto mt-6 max-w-3xl p-6 sm:p-8">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Paso {current + 1} de {steps.length} · {steps[current]!.label}
+          </p>
           {stepId === 1 && (
+
             <section className="space-y-5">
               <StepTitle title="Información de contacto" desc="¿Con quién coordinamos el diagnóstico?" />
               <Field label="Nombre del contacto">
@@ -332,13 +337,11 @@ function SurveyPage() {
             </section>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-            {current > 0 ? (
-              <Button variant="outline" onClick={() => setIndex(current - 1)}>
+          <div className="mt-8 flex flex-wrap items-center justify-end gap-3">
+            {current > 0 && (
+              <Button variant="outline" onClick={() => setIndex(current - 1)} className="mr-auto">
                 Atrás
               </Button>
-            ) : (
-              <span />
             )}
             {isLast ? (
               <Button onClick={submit}>Solicitar diagnóstico y propuesta</Button>
@@ -346,11 +349,10 @@ function SurveyPage() {
               <Button onClick={() => setIndex(current + 1)}>Continuar</Button>
             )}
           </div>
-
-          <p className="mt-6 border-t border-border pt-4 text-center text-xs text-muted-foreground">
-            {PRIVACY_NOTE}
-          </p>
         </div>
+
+        <p className="mt-6 text-center text-xs text-muted-foreground">{PRIVACY_NOTE}</p>
+
       </main>
     </div>
   );
