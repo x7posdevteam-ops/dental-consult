@@ -337,13 +337,11 @@ function SurveyPage() {
             </section>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-            {current > 0 ? (
-              <Button variant="outline" onClick={() => setIndex(current - 1)}>
+          <div className="mt-8 flex flex-wrap items-center justify-end gap-3">
+            {current > 0 && (
+              <Button variant="outline" onClick={() => setIndex(current - 1)} className="mr-auto">
                 Atrás
               </Button>
-            ) : (
-              <span />
             )}
             {isLast ? (
               <Button onClick={submit}>Solicitar diagnóstico y propuesta</Button>
@@ -351,11 +349,10 @@ function SurveyPage() {
               <Button onClick={() => setIndex(current + 1)}>Continuar</Button>
             )}
           </div>
-
-          <p className="mt-6 border-t border-border pt-4 text-center text-xs text-muted-foreground">
-            {PRIVACY_NOTE}
-          </p>
         </div>
+
+        <p className="mt-6 text-center text-xs text-muted-foreground">{PRIVACY_NOTE}</p>
+
       </main>
     </div>
   );
