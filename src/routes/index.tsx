@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle2, Globe, Workflow } from "lucide-react";
 import { SiteHeader } from "@/components/consulting/SiteHeader";
 import { Stepper } from "@/components/consulting/Stepper";
+import { SurveyHero, heroSubtitle } from "@/components/survey-kit";
 import { Field, OptionList, ToggleCard } from "@/components/consulting/fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -107,15 +108,10 @@ function SurveyPage() {
     <div className="surface-grid min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div className="text-center">
-          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            Diagnóstico tecnológico de su clínica
-          </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-            Seis pasos para levantar su presencia digital y los cuellos de botella operativos de su
-            clínica dental en Santiago.
-          </p>
-        </div>
+        <SurveyHero
+          title="Diagnóstico tecnológico de su clínica"
+          subtitle={heroSubtitle(steps.length, "clínica dental")}
+        />
 
         <div className="mx-auto mt-8 w-full max-w-5xl">
           <Stepper steps={steps} current={current} />
@@ -193,7 +189,7 @@ function SurveyPage() {
                 <Input
                   value={data.schedule}
                   onChange={(e) => set("schedule", e.target.value)}
-                  placeholder="Lun a Vie 09:00–20:00 · Sáb 09:00–14:00"
+                  placeholder="Lun a Vie 09:00–20:00 · Sáb 10:00–14:00"
                   maxLength={120}
                 />
               </Field>

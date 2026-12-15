@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import { Check } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { OptionPicker, ToggleRow } from "@/components/survey-kit";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 
 export function Field({
   label,
@@ -22,12 +20,13 @@ export function Field({
   );
 }
 
+/** Selector unificado (aspecto de veterinarias). Ver OptionPicker en survey-kit. */
 export function OptionList({
   options,
   value,
   onChange,
   multiple = false,
-  columns = 1,
+  columns,
 }: {
   options: string[];
   value: string[] | string;
@@ -35,55 +34,11 @@ export function OptionList({
   multiple?: boolean;
   columns?: 1 | 2;
 }) {
-  const selected = (opt: string) =>
-    multiple ? (value as string[]).includes(opt) : value === opt;
-
-  const toggle = (opt: string) => {
-    if (!multiple) return onChange(opt);
-    const arr = value as string[];
-    onChange(arr.includes(opt) ? arr.filter((a) => a !== opt) : [...arr, opt]);
-  };
-
-  return (
-    <div className={cn("grid gap-3", columns === 2 && "sm:grid-cols-2")}>
-      {options.map((opt) => {
-        const isOn = selected(opt);
-        return (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => toggle(opt)}
-            className={cn(
-              "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200",
-              isOn
-                ? "border-primary bg-secondary shadow-soft"
-                : "border-border bg-card hover:border-primary/40 hover:bg-secondary/50",
-            )}
-          >
-            <span className="font-medium">{opt}</span>
-            <span
-              className={cn(
-                "grid size-5 shrink-0 place-items-center rounded-full border transition-colors",
-                isOn ? "border-primary bg-primary text-primary-foreground" : "border-border",
-                !multiple && "rounded-full",
-              )}
-            >
-              {isOn ? <Check className="size-3" /> : null}
-            </span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  return <OptionPicker options={options} value={value} onChange={onChange} multiple={multiple} cols={columns === 1 ? 1 : undefined} />;
 }
 
-export function ToggleCard({
-  icon,
-  title,
-  subtitle,
-  checked,
-  onCheckedChange,
-}: {
+/** Interruptor con icono (aspecto de dental, idéntico en todas las encuestas). */
+export function ToggleCard(props: {
   icon: ReactNode;
   title: string;
   subtitle: string;
@@ -91,25 +46,12 @@ export function ToggleCard({
   onCheckedChange: (v: boolean) => void;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-start gap-4 rounded-xl border p-4 transition-colors duration-200",
-        checked ? "border-primary bg-secondary/70" : "border-border bg-card",
-      )}
-    >
-      <span
-        className={cn(
-          "grid size-11 shrink-0 place-items-center rounded-xl",
-          checked ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-        )}
-      >
-        {icon}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="font-display text-base font-semibold">{title}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
-      </div>
-      <Switch checked={checked} onCheckedChange={onCheckedChange} className="mt-1" />
-    </div>
+    <ToggleRow
+      icon={props.icon}
+      title={props.title}
+      subtitle={props.subtitle}
+      checked={props.checked}
+      onChange={props.onCheckedChange}
+    />
   );
 }

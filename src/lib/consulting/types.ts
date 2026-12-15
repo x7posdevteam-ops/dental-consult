@@ -55,7 +55,7 @@ export const emptySurvey = (): SurveyData => ({
   legalName: "",
   address: "",
   businessPhone: "",
-  schedule: "",
+  schedule: "Lun a Vie 09:00–20:00 · Sáb 10:00–14:00",
   audience: "",
   wantsWebsite: true,
   hasDomain: false,
