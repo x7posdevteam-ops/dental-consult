@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { FileText, Inbox, LogOut, Send, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { auth, leadStore } from "@/lib/consulting/store";
+import { leadStore } from "@/lib/consulting/store";
+import { signOutConsultant } from "@/lib/consultant-auth";
 import { STATUS_LABEL, type Lead } from "@/lib/consulting/types";
 
 export const Route = createFileRoute("/admin/")({
@@ -51,8 +52,7 @@ function AdminDashboard() {
               size="sm"
               className="hover:bg-white/10"
               onClick={() => {
-                auth.logout();
-                window.location.reload();
+                void signOutConsultant();
               }}
             >
               <LogOut className="mr-1 size-4" /> Salir

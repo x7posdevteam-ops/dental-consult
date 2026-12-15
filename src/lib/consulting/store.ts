@@ -2,10 +2,7 @@ import { defaultNotes, emptySurvey, type ConsultantNotes, type Lead, type LeadSt
 import { submitLead } from "@/lib/lead-sync";
 
 const KEY = "dentaltech-leads-v1";
-const AUTH_KEY = "dentaltech-consultant-session";
 
-export const CONSULTANT_EMAIL = "consultor@dentaltech.cl";
-export const CONSULTANT_PASSWORD = "consultor2026";
 
 const listeners = new Set<() => void>();
 
@@ -108,21 +105,5 @@ export const leadStore = {
           : l,
       ),
     );
-  },
-};
-
-export const auth = {
-  isLoggedIn() {
-    if (typeof window === "undefined") return false;
-    return window.sessionStorage.getItem(AUTH_KEY) === "1";
-  },
-  login(email: string, password: string) {
-    const ok =
-      email.trim().toLowerCase() === CONSULTANT_EMAIL && password === CONSULTANT_PASSWORD;
-    if (ok) window.sessionStorage.setItem(AUTH_KEY, "1");
-    return ok;
-  },
-  logout() {
-    window.sessionStorage.removeItem(AUTH_KEY);
   },
 };
