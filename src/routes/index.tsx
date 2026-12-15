@@ -196,8 +196,9 @@ function SurveyPage() {
               <Field label="Público objetivo">
                 <OptionList
                   options={AUDIENCES}
+                  multiple
                   value={data.audience}
-                  onChange={(v) => set("audience", v as string)}
+                  onChange={(v) => set("audience", v as string[])}
                 />
               </Field>
               <ToggleCard

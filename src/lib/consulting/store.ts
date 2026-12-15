@@ -38,7 +38,7 @@ function seed(): Lead[] {
         address: "Av. Apoquindo 4501, Las Condes, Santiago",
         businessPhone: "+56 2 2456 7788",
         schedule: "Lun a Vie 09:00–20:00 · Sáb 09:00–14:00",
-        audience: "Pacientes particulares de alto estándar",
+        audience: ["Pacientes particulares de alto estándar"],
         wantsWebsite: true,
         hasDomain: true,
         domain: "clinicasonrisaviva.cl",

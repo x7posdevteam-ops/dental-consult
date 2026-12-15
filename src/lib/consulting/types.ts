@@ -10,7 +10,8 @@ export interface SurveyData {
   address: string;
   businessPhone: string;
   schedule: string;
-  audience: string;
+  /** Selección múltiple (los leads antiguos guardaban un texto único). */
+  audience: string[];
   wantsWebsite: boolean;
 
   hasDomain: boolean;
@@ -56,7 +57,7 @@ export const emptySurvey = (): SurveyData => ({
   address: "",
   businessPhone: "",
   schedule: "Lun a Vie 09:00–20:00 · Sáb 10:00–14:00",
-  audience: "",
+  audience: [],
   wantsWebsite: true,
   hasDomain: false,
   domain: "",
@@ -85,3 +86,9 @@ export const STATUS_LABEL: Record<LeadStatus, string> = {
   en_revision: "En revisión",
   propuesta_enviada: "Propuesta enviada",
 };
+
+/** Normaliza el público objetivo (compatibilidad con leads guardados como texto). */
+export function audienceList(a: string | string[] | undefined): string[] {
+  if (Array.isArray(a)) return a;
+  return a ? [a] : [];
+}

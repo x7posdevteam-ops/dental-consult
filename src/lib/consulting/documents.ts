@@ -1,5 +1,5 @@
 import { buildQuote, formatCLP } from "./pricing";
-import type { Lead } from "./types";
+import { audienceList, type Lead } from "./types";
 
 const dash = "—";
 const list = (arr: string[]) => (arr.length ? arr.map((a) => `- ${a}`).join("\n") : `- ${dash}`);
@@ -21,7 +21,7 @@ export function websitePRD(lead: Lead): string {
 - Dirección: ${s.address || dash}
 - Teléfono: ${s.businessPhone || dash}
 - Horario de atención: ${s.schedule || dash}
-- Público objetivo: ${s.audience || dash}
+- Público objetivo: ${audienceList(s.audience).join(", ") || dash}
 
 ## 2. Identidad y marca
 - Dominio: ${s.hasDomain ? s.domain || "declarado sin detalle" : "sin dominio propio (se gestiona registro .cl)"}
@@ -114,7 +114,7 @@ export function commercialProposal(lead: Lead): string {
 Programa de consultoría tecnológica orientado a convertir la operación de ${s.businessName || "la clínica"} en un flujo digital medible: captación de pacientes desde búsqueda local, agenda sin fricción y administración automatizada según normativa chilena.
 
 ## 2. Objetivo del negocio
-Aumentar la ocupación de sillón clínico y liberar horas administrativas, reduciendo errores tributarios y pérdidas por no-asistencia${s.audience ? `, con foco comercial en ${s.audience.toLowerCase()}` : ""}.
+Aumentar la ocupación de sillón clínico y liberar horas administrativas, reduciendo errores tributarios y pérdidas por no-asistencia${audienceList(s.audience).length ? `, con foco comercial en ${audienceList(s.audience).join(", ").toLowerCase()}` : ""}.
 
 ## 3. Diagnóstico
 ${lead.notes.diagnosis || "- Pendiente de síntesis del consultor."}

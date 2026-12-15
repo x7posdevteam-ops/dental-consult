@@ -1,9 +1,15 @@
 import type { Lead, SurveyData } from "./types";
+import { OTHER_DEFAULT_PRICE, splitOthers } from "@/components/survey-kit";
+import { audienceList } from "./types";
 
 export interface LineItem {
   label: string;
+  qty: number;
+  /** Valor unitario vigente (calculado o ajustado por el consultor). */
+  unit: number;
+  /** Total de la línea = qty × unit. */
   amount: number;
-  /** Valor calculado por el motor, antes del ajuste del consultor. */
+  /** Valor unitario calculado por el motor, antes del ajuste del consultor. */
   base: number;
   overridden: boolean;
 }
@@ -47,7 +53,7 @@ export interface Quote {
   total: number;
 }
 
-type RawItem = Pick<LineItem, "label" | "amount">;
+type RawItem = { label: string; qty?: number; unit: number };
 
 export function buildQuote(
   survey: SurveyData,
@@ -55,39 +61,55 @@ export function buildQuote(
   overrides: Record<string, number> = {},
 ): Quote {
   const raw: RawItem[] = [];
+  /** Cada "Otros" marcado es una línea aparte, con precio base editable por el consultor. */
+  const others = (cat: string, list: string[]) =>
+    splitOthers(list).others.forEach((t) =>
+      raw.push({ label: `Otros (${cat}): ${t || "sin especificar"}`, unit: OTHER_DEFAULT_PRICE }),
+    );
+  const spec = splitOthers(survey.specialties).regular;
+  const addons = splitOthers(survey.addons).regular;
+  const gateways = splitOthers(survey.gateways).regular;
+  const ai = splitOthers(survey.aiModules).regular;
+  const autos = splitOthers(survey.automations).regular;
 
   if (survey.wantsWebsite) {
     raw.push({
       label: "Sitio corporativo base (páginas core, Maps, WhatsApp, formulario, widget WCAG 2.1 AA)",
-      amount: WEB_BASE,
+      unit: WEB_BASE,
     });
-    if (survey.specialties.length) {
+    if (spec.length) {
       raw.push({
-        label: `Landings de especialidad (${survey.specialties.length})`,
-        amount: survey.specialties.length * SPECIALTY_PAGE,
+        label: `Landings de especialidad (${spec.length})`,
+        qty: spec.length,
+        unit: SPECIALTY_PAGE,
       });
     }
-    survey.addons.forEach((a) => raw.push({ label: a, amount: ADDON_PRICES[a] ?? 250000 }));
-    if (survey.gateways.length) {
+    others("especialidad", survey.specialties);
+    addons.forEach((a) => raw.push({ label: a, unit: ADDON_PRICES[a] ?? 250000 }));
+    others("add-on", survey.addons);
+    if (gateways.length) {
       raw.push({
-        label: `Integración de pasarelas de pago (${survey.gateways.join(", ")})`,
-        amount: survey.gateways.length * GATEWAY_PRICE,
+        label: `Integración de pasarelas de pago (${gateways.join(", ")})`,
+        qty: gateways.length,
+        unit: GATEWAY_PRICE,
       });
     }
-    survey.aiModules.forEach((a) => raw.push({ label: a, amount: AI_PRICES[a] ?? 300000 }));
+    others("pasarela de pago", survey.gateways);
+    ai.forEach((a) => raw.push({ label: a, unit: AI_PRICES[a] ?? 300000 }));
+    others("módulo IA", survey.aiModules);
   }
 
   if (survey.wantsAutomation) {
-    survey.automations.forEach((a) =>
-      raw.push({ label: a, amount: AUTOMATION_PRICES[a] ?? 500000 }),
-    );
+    autos.forEach((a) => raw.push({ label: a, unit: AUTOMATION_PRICES[a] ?? 500000 }));
+    others("automatización", survey.automations);
   }
 
   const items: LineItem[] = raw.map((r) => {
     const o = overrides[r.label];
     const has = typeof o === "number" && Number.isFinite(o) && o >= 0;
-    const amount = has ? Math.round(o) : r.amount;
-    return { label: r.label, base: r.amount, amount, overridden: has && amount !== r.amount };
+    const qty = r.qty ?? 1;
+    const unit = has ? Math.round(o) : r.unit;
+    return { label: r.label, qty, base: r.unit, unit, amount: qty * unit, overridden: has && unit !== r.unit };
   });
   const subtotal = items.reduce((s, i) => s + i.amount, 0);
   const discount = Math.round((subtotal * discountPct) / 100);
@@ -101,7 +123,7 @@ export function autoDiagnosis(lead: Lead): string {
   const points: string[] = [];
   if (s.wantsWebsite) {
     points.push(
-      `${s.businessName || "La clínica"} requiere una presencia digital que convierta búsquedas locales en horas agendadas${s.audience ? `, con foco en ${s.audience.toLowerCase()}` : ""}.`,
+      `${s.businessName || "La clínica"} requiere una presencia digital que convierta búsquedas locales en horas agendadas${audienceList(s.audience).length ? `, con foco en ${audienceList(s.audience).join(", ").toLowerCase()}` : ""}.`,
     );
     if (!s.hasDomain) points.push("No existe dominio propio: la identidad digital y el correo corporativo dependen de terceros, lo que debilita confianza y trazabilidad.");
     if (s.addons.includes("Agendamiento online integrado"))

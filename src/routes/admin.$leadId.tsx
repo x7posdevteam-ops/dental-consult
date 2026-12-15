@@ -156,50 +156,68 @@ function LeadDetail() {
 
           <section className="surface-elegant p-5">
             <h2 className="font-display text-base font-semibold">Motor de precios</h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {preview.quote.items.map((item) => (
-                <li key={item.label} className="flex items-center justify-between gap-3 border-b border-border/60 pb-2">
-                  <span className="text-muted-foreground">{item.label}</span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    {item.overridden && (
-                      <button
-                        type="button"
-                        title={`Restaurar valor calculado (${formatCLP(item.base)})`}
-                        aria-label="Restaurar valor calculado"
-                        className="text-xs text-primary underline"
-                        onClick={() => {
-                          const next = { ...(notes.priceOverrides ?? {}) };
-                          delete next[item.label];
-                          setNotes({ ...notes, priceOverrides: next });
-                        }}
-                      >
-                        restaurar
-                      </button>
-                    )}
-                    <Input
-                      type="number"
-                      min={0}
-                      step={1000}
-                      aria-label={`Valor: ${item.label}`}
-                      className={`h-9 w-32 text-right ${item.overridden ? "border-primary" : ""}`}
-                      value={item.amount}
-                      onChange={(e) =>
-                        setNotes({
-                          ...notes,
-                          priceOverrides: {
-                            ...(notes.priceOverrides ?? {}),
-                            [item.label]: Math.max(0, Number(e.target.value) || 0),
-                          },
-                        })
-                      }
-                    />
-                  </span>
-                </li>
-              ))}
-              {!preview.quote.items.length && (
-                <li className="text-muted-foreground">Sin ítems seleccionados.</li>
-              )}
-            </ul>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th className="py-2 font-semibold">Ítem</th>
+                    <th className="px-3 py-2 text-right font-semibold">Cant.</th>
+                    <th className="py-2 pl-3 text-right font-semibold">Valor unitario</th>
+                    <th className="py-2 pl-3 text-right font-semibold">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {preview.quote.items.map((item) => (
+                    <tr key={item.label} className="border-t border-border">
+                      <td className="py-2 pr-3 text-muted-foreground">{item.label}</td>
+                      <td className="px-3 py-2 text-right">{item.qty}</td>
+                      <td className="py-2 pl-3 text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          {item.overridden && (
+                            <button
+                              type="button"
+                              title={`Restaurar valor calculado (${formatCLP(item.base)})`}
+                              aria-label="Restaurar valor calculado"
+                              className="text-xs text-primary underline"
+                              onClick={() => {
+                                const next = { ...(notes.priceOverrides ?? {}) };
+                                delete next[item.label];
+                                setNotes({ ...notes, priceOverrides: next });
+                              }}
+                            >
+                              restaurar
+                            </button>
+                          )}
+                          <Input
+                            type="number"
+                            min={0}
+                            step={1000}
+                            aria-label={`Valor unitario: ${item.label}`}
+                            className={`h-9 w-28 text-right ${item.overridden ? "border-primary" : ""}`}
+                            value={item.unit}
+                            onChange={(e) =>
+                              setNotes({
+                                ...notes,
+                                priceOverrides: {
+                                  ...(notes.priceOverrides ?? {}),
+                                  [item.label]: Math.max(0, Number(e.target.value) || 0),
+                                },
+                              })
+                            }
+                          />
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap py-2 pl-3 text-right font-semibold">{formatCLP(item.amount)}</td>
+                    </tr>
+                  ))}
+                  {!preview.quote.items.length && (
+                    <tr>
+                      <td colSpan={4} className="py-2 text-muted-foreground">Sin ítems seleccionados.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
             <div className="mt-4 space-y-1 text-sm">
               <Row label="Subtotal" value={formatCLP(preview.quote.subtotal)} />
               <Row label={`Descuento (${notes.discountPct}%)`} value={`-${formatCLP(preview.quote.discount)}`} />
