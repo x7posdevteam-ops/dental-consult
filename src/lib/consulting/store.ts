@@ -1,4 +1,5 @@
 import { defaultNotes, emptySurvey, type ConsultantNotes, type Lead, type LeadStatus, type SurveyData } from "./types";
+import { submitLead } from "@/lib/lead-sync";
 
 const KEY = "dentaltech-leads-v1";
 const AUTH_KEY = "dentaltech-consultant-session";
@@ -86,6 +87,17 @@ export const leadStore = {
       notes: defaultNotes(),
     };
     write([...read(), lead]);
+    submitLead({
+      sector: "dental",
+      source: "dental-consult",
+      contact_name: survey.contactName,
+      company_name: survey.businessName,
+      email: survey.contactEmail,
+      phone: survey.contactPhone,
+      wants_website: survey.wantsWebsite,
+      wants_automation: survey.wantsAutomation,
+      answers: survey,
+    });
     return lead;
   },
   update(id: string, patch: { notes?: Partial<ConsultantNotes>; status?: LeadStatus }) {
