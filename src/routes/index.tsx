@@ -122,9 +122,6 @@ function SurveyPage() {
         </div>
 
         <div className="surface-elegant mx-auto mt-6 max-w-3xl p-6 sm:p-8">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Paso {current + 1} de {steps.length} · {steps[current]!.label}
-          </p>
           {stepId === 1 && (
 
             <section className="space-y-5">
