@@ -5,7 +5,7 @@ export const AUDIENCES = [
   "Urgencias dentales 24/7",
 ];
 
-export const BRAND_TONES = ["Tradicional / Formal", "Moderno / Cercano", "Cálido / Familiar"];
+export const BRAND_TONES = ["Tradicional / Formal", "Moderno / Cercano", "Técnico / Experto", "Cálido / Consultivo"];
 
 export const SPECIALTIES = [
   "Rehabilitación Oral e Implantes",

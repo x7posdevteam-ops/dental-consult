@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle2, Globe, Workflow } from "lucide-react";
 import { SiteHeader } from "@/components/consulting/SiteHeader";
 import { Stepper } from "@/components/consulting/Stepper";
-import { SurveyHero, TextArea, heroSubtitle } from "@/components/survey-kit";
+import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, SurveyHero, TextArea, heroSubtitle } from "@/components/survey-kit";
 import { Field, OptionList, ToggleCard } from "@/components/consulting/fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -257,13 +257,8 @@ function SurveyPage() {
                   onChange={(v) => set("brandTone", v as string)}
                 />
               </Field>
-              <Field label="Preferencia de colores / paleta" hint="Ej: Celeste clínico y gris plata">
-                <Input
-                  value={data.palette}
-                  onChange={(e) => set("palette", e.target.value)}
-                  placeholder="Celeste clínico y gris plata"
-                  maxLength={140}
-                />
+              <Field label="Preferencia de colores / paleta" hint="Elija una paleta o describa su propia combinación">
+                <OptionPicker options={PALETTE_PRESETS} value={data.palette} onChange={(v) => set("palette", v)} custom={PALETTE_CUSTOM_LABEL} />
               </Field>
             </section>
           )}
