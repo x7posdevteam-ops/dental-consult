@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { CheckCircle2, Globe, Workflow } from "lucide-react";
 import { SiteHeader } from "@/components/consulting/SiteHeader";
 import { Stepper } from "@/components/consulting/Stepper";
-import { SurveyHero, heroSubtitle } from "@/components/survey-kit";
+import { SurveyHero, TextArea, heroSubtitle } from "@/components/survey-kit";
 import { Field, OptionList, ToggleCard } from "@/components/consulting/fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -191,6 +191,15 @@ function SurveyPage() {
                   onChange={(e) => set("schedule", e.target.value)}
                   placeholder="Lun a Vie 09:00–20:00 · Sáb 10:00–14:00"
                   maxLength={120}
+                />
+              </Field>
+              <Field label="Propuesta de valor / concepto">
+                <TextArea
+                  rows={3}
+                  value={data.valueProposition}
+                  onChange={(e) => set("valueProposition", e.target.value)}
+                  placeholder="Ej.: Odontología familiar sin dolor, con agenda online y resultados visibles"
+                  maxLength={600}
                 />
               </Field>
               <Field label="Público objetivo">

@@ -21,6 +21,7 @@ export function websitePRD(lead: Lead): string {
 - Dirección: ${s.address || dash}
 - Teléfono: ${s.businessPhone || dash}
 - Horario de atención: ${s.schedule || dash}
+- Propuesta de valor / concepto: ${s.valueProposition || dash}
 - Público objetivo: ${audienceList(s.audience).join(", ") || dash}
 
 ## 2. Identidad y marca
