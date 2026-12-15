@@ -10,7 +10,8 @@ import { Field } from "@/components/consulting/fields";
 import { leadStore } from "@/lib/consulting/store";
 import { autoDiagnosis, buildQuote, formatCLP } from "@/lib/consulting/pricing";
 import { automationBlueprint, commercialProposal, websitePRD } from "@/lib/consulting/documents";
-import { markdownToHtml, printDocument } from "@/lib/consulting/markdown";
+import { markdownToHtml } from "@/lib/consulting/markdown";
+import { printProposal } from "@/lib/proposal-document";
 import { STATUS_LABEL, type ConsultantNotes, type Lead } from "@/lib/consulting/types";
 
 export const Route = createFileRoute("/admin/$leadId")({
@@ -81,8 +82,13 @@ function LeadDetail() {
   };
 
   const download = () => {
-    const ok = printDocument(`${docs[tab].title} — ${lead.survey.businessName}`, docs[tab].md);
-    if (!ok) toast.error("Permita las ventanas emergentes para descargar el PDF.");
+    const ok = printProposal({
+      title: docs[tab].title,
+      markdown: docs[tab].md,
+      sector: "dental",
+      clientName: lead.survey.businessName,
+    });
+    if (!ok) toast.error("No se pudo abrir la impresión.");
   };
 
   const sendProposal = () => {
