@@ -3,6 +3,9 @@ import type { Lead, SurveyData } from "./types";
 export interface LineItem {
   label: string;
   amount: number;
+  /** Valor calculado por el motor, antes del ajuste del consultor. */
+  base: number;
+  overridden: boolean;
 }
 
 const WEB_BASE = 1290000;
@@ -44,36 +47,48 @@ export interface Quote {
   total: number;
 }
 
-export function buildQuote(survey: SurveyData, discountPct = 0): Quote {
-  const items: LineItem[] = [];
+type RawItem = Pick<LineItem, "label" | "amount">;
+
+export function buildQuote(
+  survey: SurveyData,
+  discountPct = 0,
+  overrides: Record<string, number> = {},
+): Quote {
+  const raw: RawItem[] = [];
 
   if (survey.wantsWebsite) {
-    items.push({
+    raw.push({
       label: "Sitio corporativo base (páginas core, Maps, WhatsApp, formulario, widget WCAG 2.1 AA)",
       amount: WEB_BASE,
     });
     if (survey.specialties.length) {
-      items.push({
+      raw.push({
         label: `Landings de especialidad (${survey.specialties.length})`,
         amount: survey.specialties.length * SPECIALTY_PAGE,
       });
     }
-    survey.addons.forEach((a) => items.push({ label: a, amount: ADDON_PRICES[a] ?? 250000 }));
+    survey.addons.forEach((a) => raw.push({ label: a, amount: ADDON_PRICES[a] ?? 250000 }));
     if (survey.gateways.length) {
-      items.push({
+      raw.push({
         label: `Integración de pasarelas de pago (${survey.gateways.join(", ")})`,
         amount: survey.gateways.length * GATEWAY_PRICE,
       });
     }
-    survey.aiModules.forEach((a) => items.push({ label: a, amount: AI_PRICES[a] ?? 300000 }));
+    survey.aiModules.forEach((a) => raw.push({ label: a, amount: AI_PRICES[a] ?? 300000 }));
   }
 
   if (survey.wantsAutomation) {
     survey.automations.forEach((a) =>
-      items.push({ label: a, amount: AUTOMATION_PRICES[a] ?? 500000 }),
+      raw.push({ label: a, amount: AUTOMATION_PRICES[a] ?? 500000 }),
     );
   }
 
+  const items: LineItem[] = raw.map((r) => {
+    const o = overrides[r.label];
+    const has = typeof o === "number" && Number.isFinite(o) && o >= 0;
+    const amount = has ? Math.round(o) : r.amount;
+    return { label: r.label, base: r.amount, amount, overridden: has && amount !== r.amount };
+  });
   const subtotal = items.reduce((s, i) => s + i.amount, 0);
   const discount = Math.round((subtotal * discountPct) / 100);
   const net = subtotal - discount;

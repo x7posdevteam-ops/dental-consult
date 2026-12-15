@@ -33,6 +33,8 @@ export interface ConsultantNotes {
   paymentTerms: string;
   observations: string;
   discountPct: number;
+  /** Valor fijado por el consultor por ítem (clave = etiqueta del ítem). */
+  priceOverrides?: Record<string, number>;
   consultantName: string;
   consultantRole: string;
 }

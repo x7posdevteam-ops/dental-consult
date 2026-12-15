@@ -101,7 +101,7 @@ ${lead.notes.diagnosis || "- Pendiente de síntesis del consultor."}
 
 export function commercialProposal(lead: Lead): string {
   const s = lead.survey;
-  const q = buildQuote(s, lead.notes.discountPct);
+  const q = buildQuote(s, lead.notes.discountPct, lead.notes.priceOverrides);
   const priceRows = q.items.map((i) => `| ${i.label} | ${formatCLP(i.amount)} |`).join("\n");
 
   return `# Propuesta Comercial

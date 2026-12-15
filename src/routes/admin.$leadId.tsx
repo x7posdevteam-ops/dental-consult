@@ -53,7 +53,7 @@ function LeadDetail() {
       prd: websitePRD(merged),
       automation: automationBlueprint(merged),
       proposal: commercialProposal(merged),
-      quote: buildQuote(merged.survey, notes.discountPct),
+      quote: buildQuote(merged.survey, notes.discountPct, notes.priceOverrides),
     };
   }, [lead, notes]);
 
@@ -158,9 +158,42 @@ function LeadDetail() {
             <h2 className="font-display text-base font-semibold">Motor de precios</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {preview.quote.items.map((item) => (
-                <li key={item.label} className="flex justify-between gap-3 border-b border-border/60 pb-2">
+                <li key={item.label} className="flex items-center justify-between gap-3 border-b border-border/60 pb-2">
                   <span className="text-muted-foreground">{item.label}</span>
-                  <span className="whitespace-nowrap font-medium">{formatCLP(item.amount)}</span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    {item.overridden && (
+                      <button
+                        type="button"
+                        title={`Restaurar valor calculado (${formatCLP(item.base)})`}
+                        aria-label="Restaurar valor calculado"
+                        className="text-xs text-primary underline"
+                        onClick={() => {
+                          const next = { ...(notes.priceOverrides ?? {}) };
+                          delete next[item.label];
+                          setNotes({ ...notes, priceOverrides: next });
+                        }}
+                      >
+                        restaurar
+                      </button>
+                    )}
+                    <Input
+                      type="number"
+                      min={0}
+                      step={1000}
+                      aria-label={`Valor: ${item.label}`}
+                      className={`h-9 w-32 text-right ${item.overridden ? "border-primary" : ""}`}
+                      value={item.amount}
+                      onChange={(e) =>
+                        setNotes({
+                          ...notes,
+                          priceOverrides: {
+                            ...(notes.priceOverrides ?? {}),
+                            [item.label]: Math.max(0, Number(e.target.value) || 0),
+                          },
+                        })
+                      }
+                    />
+                  </span>
                 </li>
               ))}
               {!preview.quote.items.length && (
