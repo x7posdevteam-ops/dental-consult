@@ -78,6 +78,10 @@ function SurveyPage() {
       toast.error("Ingrese el nombre de la clínica.");
       return;
     }
+    if (stepId === 3 && !data.brandTone) {
+      toast.error("Seleccione el tono de marca.");
+      return;
+    }
     if (stepId === 3 && data.hasDomain && !data.domain.trim()) {
       toast.error("Indique el dominio actual.");
       return;
