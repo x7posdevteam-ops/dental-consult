@@ -78,8 +78,16 @@ function SurveyPage() {
       toast.error("Ingrese el nombre de la clínica.");
       return;
     }
+    if (stepId === 2 && data.audience.length === 0) {
+      toast.error("Seleccione al menos un público objetivo.");
+      return;
+    }
     if (stepId === 3 && !data.brandTone) {
       toast.error("Seleccione el tono de marca.");
+      return;
+    }
+    if (stepId === 3 && !data.palette.trim()) {
+      toast.error("Elija una paleta de colores o escriba su combinación.");
       return;
     }
     if (stepId === 3 && data.hasDomain && !data.domain.trim()) {
