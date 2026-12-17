@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import { CheckCircle2, Globe, Workflow } from "lucide-react";
 import { SiteHeader } from "@/components/consulting/SiteHeader";
 import { Stepper } from "@/components/consulting/Stepper";
@@ -67,6 +68,18 @@ function SurveyPage() {
   const current = Math.min(index, steps.length - 1);
   const stepId = steps[current]!.id;
   const isLast = current === steps.length - 1;
+
+  const goNext = () => {
+    if (stepId === 1 && (!data.contactName.trim() || !/\S+@\S+\.\S+/.test(data.contactEmail))) {
+      toast.error("Complete el nombre y un email de contacto válido.");
+      return;
+    }
+    if (stepId === 2 && !data.businessName.trim()) {
+      toast.error("Ingrese el nombre de la clínica.");
+      return;
+    }
+    setIndex(current + 1);
+  };
 
   const submit = () => {
     leadStore.create(data);
@@ -344,7 +357,7 @@ function SurveyPage() {
             {isLast ? (
               <Button onClick={submit}>Solicitar diagnóstico y propuesta</Button>
             ) : (
-              <Button onClick={() => setIndex(current + 1)}>Continuar</Button>
+              <Button onClick={goNext}>Continuar</Button>
             )}
           </div>
         </div>
